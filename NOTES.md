@@ -1,0 +1,7 @@
+- Broke: min_years read the last number; city aliases and dedupe were case-sensitive.
+- Also found: dedupe ran before the fresher filter, so a senior copy could hide a fresher post; aliases ("bangalore"/"Bengaluru") were not merged.
+- Changed: filter, sort newest first, then dedupe on normalised company + title + city (newest matching copy wins).
+- Added: search(), GET /jobs (stdlib http.server, no dependencies), and tests in tests/test_search.py. Original tests untouched.
+- Data caveat: some "Senior ..." titles are marked Fresher. I trust the experience field and left them in.
+- Threw away: a web framework (not needed for one read-only route).
+- Not done: pagination, auth, production-grade server.
